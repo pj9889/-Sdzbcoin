@@ -5,64 +5,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>স্বাগতম - অফিসিয়াল পোর্টাল</title>
     <style>
-        /* পুরো স্ক্রিন সেটআপ */
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
+            width: 100%;
             overflow: hidden;
             font-family: 'Arial', sans-serif;
         }
 
-        /* ব্যাকগ্রাউন্ড ইমেজ (ডিসপ্লে জুড়ে) */
-        .bg-container {
-            background-image: url('z1.jpg'); /* আপনার ছবির নাম z1 (নিশ্চিত করুন ফরম্যাটটি .jpg বা .png কিনা) */
+        .full-bg {
+            background-image: url('z1.webp');
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
-            height: 100%;
-            width: 100%;
+            height: 100vh;
+            width: 100vw;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* বাটন ডিজাইন */
-        .cta-button {
-            background-color: #FF0000; /* লাল কালার */
-            color: white;
-            padding: 18px 50px;
-            font-size: 24px;
-            font-weight: bold;
-            border: none;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        .button-container {
+            margin-top: 150px;
         }
 
-        /* ক্লিক করার মুহূর্তের কালার */
-        .cta-button:active {
-            background-color: #FFFF00 !important; /* হলুদ কালার */
-            color: black;
+        .cta-btn {
+            background-color: #FF0000;
+            color: white;
+            padding: 18px 70px;
+            font-size: 28px;
+            font-weight: 900;
+            border: 4px solid #fff; /* আলাদা লুকের জন্য বর্ডার */
+            border-radius: 50px; /* রাউন্ড শেপ */
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: inline-block;
+            text-transform: uppercase;
+            animation: zoom-in-out 1.2s infinite; /* পপআপ ও নড়াচড়া অ্যানিমেশন */
+        }
+
+        @keyframes zoom-in-out {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .cta-btn:active {
+            background-color: #FFFF00 !important;
+            color: #000 !important;
+            border-color: #000;
+            animation: none;
+            transform: scale(0.9);
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-container">
-        <!-- বাটন এবং লিংক -->
-        <a href="https://Sdzbcoin.pages.dev" class="cta-button" id="startBtn">শুরু করুন</a>
+    <div class="full-bg">
+        <div class="button-container">
+            <a href="https://12xbet.pages.dev/" class="cta-btn" id="regBtn">Register</a>
+        </div>
     </div>
 
     <script>
-        // ক্লিক করার সাথে সাথে কালার পরিবর্তনের জন্য ছোট স্ক্রিপ্ট
-        const btn = document.getElementById('startBtn');
-        btn.addEventListener('click', function() {
-            this.style.backgroundColor = '#FFFF00';
-            this.style.color = '#000';
-        });
+        const btn = document.getElementById('regBtn');
+        const handleInteraction = () => {
+            btn.style.backgroundColor = '#FFFF00';
+            btn.style.color = '#000';
+        };
+        btn.addEventListener('mousedown', handleInteraction);
+        btn.addEventListener('touchstart', handleInteraction);
     </script>
 
 </body>
